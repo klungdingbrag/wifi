@@ -55,11 +55,11 @@
   function setSidebarOverlay(show){const overlay=document.getElementById('sidebarOverlay');if(overlay)overlay.classList.toggle('show',show);}
   function closeMobileSidebar(){document.getElementById('sidebar')?.classList.remove('open');setSidebarOverlay(false);}
   function syncSidebarOverlay(){const sidebar=document.getElementById('sidebar');setSidebarOverlay(!!sidebar?.classList.contains('open'));}
-  function navigateTo(page,push=true){if(!validPages.has(page))page='dashboard';if(typeof PAGE_META!=='undefined'&&!PAGE_META.roadmap)PAGE_META.roadmap=['SYSTEM','Roadmap'];if(typeof window.showPage==='function')window.showPage(page);document.body.dataset.currentPage=page;closeMobileSidebar();scrollPageTop();if(push&&window.history&&window.history.replaceState){const hash='#'+page;if(window.location.hash!==hash)window.history.pushState({page},'',hash);}}
+  function navigateTo(page,push=true){if(!validPages.has(page))page='dashboard';if(typeof window.showPage==='function')window.showPage(page);document.body.dataset.currentPage=page;closeMobileSidebar();scrollPageTop();if(push&&window.history&&window.history.replaceState){const hash='#'+page;if(window.location.hash!==hash)window.history.pushState({page},'',hash);}}
   function bindNavigation(){document.querySelectorAll('.nav-item[data-page], [data-page-link]').forEach(function(item){if(item.dataset.navBound==='1')return;item.dataset.navBound='1';item.addEventListener('click',function(){const page=item.dataset.page||item.dataset.pageLink;if(validPages.has(page))navigateTo(page,true);});});}
 
   window.addEventListener('DOMContentLoaded',function(){
-    if(typeof PAGE_META!=='undefined'&&!PAGE_META.roadmap)PAGE_META.roadmap=['SYSTEM','Roadmap'];
+    
     loadThemeSystem();loadModulePolish();installMobileSidebarStyle();installRoadmapStyles();installRoadmapPage();installRoadmapNav();loadPaymentWorkspace();bindNavigation();
     const sidebar=document.getElementById('sidebar'),menu=document.getElementById('mobileMenu');
     if(sidebar&&!document.getElementById('sidebarOverlay')){const overlay=document.createElement('div');overlay.id='sidebarOverlay';overlay.className='sidebar-overlay';overlay.setAttribute('aria-hidden','true');document.body.appendChild(overlay);overlay.addEventListener('click',closeMobileSidebar);}
