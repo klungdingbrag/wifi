@@ -21,13 +21,6 @@ function installBrand(){
  if(loadingMark)loadingMark.textContent='NWG';
  document.title='Nusantara WiFi Group';
 }
-function installTopbarContext(){
- const left=document.querySelector('.topbar-left');
- if(!left||document.getElementById('wifiGroupContext'))return;
- const context=document.createElement('div');context.id='wifiGroupContext';context.className='business-shell-context';
- context.innerHTML='<span class="shell-context-dot"></span><strong>WiFi Group</strong><span>Tagihan · Pelanggan</span>';
- const actions=document.querySelector('.top-actions');if(actions)left.parentElement.insertBefore(context,actions);
-}
 function installNav(){
  const groups=Array.from(document.querySelectorAll('.nav .nav-group'));
  const operational=groups.find(g=>g.querySelector('[data-page="tagihan"]'));
@@ -46,7 +39,7 @@ function installDashboardContext(){
  if(heading)heading.innerHTML='Kelola layanan WiFi<br><span>dengan lebih tenang.</span>';
  if(copy)copy.textContent='Pantau tagihan, catat pembayaran, dan kelola pelanggan dari satu tempat.';
 }
-function install(){if(state.installed)return;loadCss();installBrand();installTopbarContext();installNav();installDashboardContext();state.installed=true;window[KEY]={installed:true,version:state.version}}
+function install(){if(state.installed)return;loadCss();installBrand();installNav();installDashboardContext();state.installed=true;window[KEY]={installed:true,version:state.version}}
 window[KEY]={installed:false,version:state.version,install};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
