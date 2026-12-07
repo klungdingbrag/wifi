@@ -199,6 +199,12 @@ Commit ini memperbaiki konfigurasi endpoint Google Apps Script pada `js/app.js`.
 
 Untuk pengembangan berikutnya, gunakan commit ini sebagai **known-good reference** dan jangan menganggap perubahan eksperimental sebagai bagian dari baseline sebelum melalui proses pengujian.
 
+## Scope of `ui-uxv3`
+
+Branch `ui-uxv3` starts from `main` at `78c365d1f34c27cfd4013a82f706d46e9b8897bd` and is the development branch for the next UI/UX iteration.
+
+This iteration focuses on WiFi billing operations: dashboard, customer records, bills, payment recording, and payment history. Attendance and payroll are outside this application's scope; their navigation, unused workspace code, and module QA document have been removed from this branch. The Apps Script backend and Google Sheets contract remain unchanged while the interface is being reshaped.
+
 ---
 
 **Nusantara WiFi V6 — Baseline Documentation**
