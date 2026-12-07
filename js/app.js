@@ -6,7 +6,7 @@
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbw3xXv41xKe2L2rg3qIaXp_p5wzeSjvotCVrUMgT7SWJiDKBC4rv6DBLeHUkBRsYcQSZg/exec';
 const APP = { pelanggan:[], tagihan:[], pembayaran:[], auditLog:[], pengaturan:{}, currentPage:'dashboard' };
-const VALID_PAGES = new Set(['dashboard','tagihan','pelanggan','pembayaran','histori']);
+const VALID_PAGES = new Set(['dashboard','tagihan','pelanggan','pembayaran','histori','roadmap']);
 
 async function apiGet(action, params={}) {
   const query = new URLSearchParams({action, ...params});
