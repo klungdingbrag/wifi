@@ -46,7 +46,6 @@ function bindEvents(){
   document.querySelectorAll('[data-page-link]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.pageLink)));
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
   $('mobileMenu')?.addEventListener('click',()=>$('sidebar')?.classList.toggle('open'));
-  $('refreshBtn')?.addEventListener('click',loadInitialData);
   $('heroAddCustomer')?.addEventListener('click',()=>openCustomerModal());
   $('newCustomerBtn')?.addEventListener('click',()=>openCustomerModal());
   $('quickCustomer')?.addEventListener('click',()=>openCustomerModal());
