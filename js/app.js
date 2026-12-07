@@ -6,7 +6,7 @@
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbw3xXv41xKe2L2rg3qIaXp_p5wzeSjvotCVrUMgT7SWJiDKBC4rv6DBLeHUkBRsYcQSZg/exec';
 const APP = { pelanggan:[], tagihan:[], pembayaran:[], auditLog:[], pengaturan:{}, currentPage:'dashboard' };
-const PAGE_META = { dashboard:['OVERVIEW','Dashboard'], tagihan:['BILLING','Tagihan'], pelanggan:['CUSTOMERS','Pelanggan'], pembayaran:['PAYMENTS','Pembayaran'], histori:['AUDIT TRAIL','Histori'] };
+const VALID_PAGES = new Set(['dashboard','tagihan','pelanggan','pembayaran','histori']);
 
 async function apiGet(action, params={}) {
   const query = new URLSearchParams({action, ...params});
@@ -71,7 +71,7 @@ async function loadInitialData(){
   finally{$('loadingScreen')?.classList.add('hidden');$('appShell')?.classList.remove('hidden');}
 }
 function renderAll(){renderDashboard();renderBills();renderCustomers();renderPayments();renderAudit();}
-function showPage(page){if(!PAGE_META[page])return;APP.currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page)?.classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if($('pageEyebrow'))$('pageEyebrow').textContent=PAGE_META[page][0];if($('pageTitle'))$('pageTitle').textContent=PAGE_META[page][1];$('sidebar')?.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+function showPage(page){if(!VALID_PAGES.has(page))return;APP.currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page)?.classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('sidebar')?.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 window.showPage=showPage;
 function activeCustomerMap(){const map=new Map();APP.pelanggan.forEach(c=>{if(String(c.Status)==='Aktif')map.set(String(c['ID Pelanggan']),c);});return map;}
 function getActiveCustomerIds(){return new Set(activeCustomerMap().keys());}
