@@ -2,7 +2,7 @@
 
 > **Baseline resmi / stable reference:** `369fe2eac4be1b6538fa66145104593465810033`
 
-Nusantara WiFi V6 adalah aplikasi web operasional yang menggunakan **GitHub Pages sebagai frontend**, **Google Apps Script sebagai backend/API**, dan **Google Sheets sebagai database**.
+Nusantara WiFi Group adalah aplikasi web operasional yang menggunakan **GitHub Pages sebagai frontend**, **Google Apps Script sebagai backend/API**, dan **Google Sheets sebagai database**.
 
 Repository ini menggunakan commit `369fe2eac4be1b6538fa66145104593465810033` sebagai **baseline resmi untuk pengembangan saat ini**. Perubahan setelah baseline tersebut tidak dianggap sebagai bagian dari versi aktif sampai ditinjau dan diintegrasikan kembali secara sengaja.
 
