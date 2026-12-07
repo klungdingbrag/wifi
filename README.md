@@ -1,4 +1,4 @@
-# Nusantara WiFi V6
+# Nusantara WiFi Group
 
 > **Baseline resmi / stable reference:** `369fe2eac4be1b6538fa66145104593465810033`
 
@@ -84,8 +84,7 @@ File diagnostics digunakan untuk membantu pemeriksaan koneksi, API, dan alur pem
 
 ### Dokumentasi
 
-- `docs/NUSANTARA-BUSINESS-ROADMAP.md`
-- `docs/PEOPLE-MODULE-QA.md`
+- `docs/NUSANTARA-WIFI-ROADMAP.md`
 - `docs/UNIFIED-SERVICE-LAYER.md`
 
 ## Backend Setup
@@ -199,14 +198,16 @@ Commit ini memperbaiki konfigurasi endpoint Google Apps Script pada `js/app.js`.
 
 Untuk pengembangan berikutnya, gunakan commit ini sebagai **known-good reference** dan jangan menganggap perubahan eksperimental sebagai bagian dari baseline sebelum melalui proses pengujian.
 
-## Scope of `ui-uxv3`
+## Fokus Produk
 
-Branch `ui-uxv3` starts from `main` at `78c365d1f34c27cfd4013a82f706d46e9b8897bd` and is the development branch for the next UI/UX iteration.
+**Nusantara WiFi Group** berfokus pada operasional layanan WiFi melalui lima halaman utama: Dashboard, Tagihan, Pembayaran, Pelanggan, dan Histori.
 
-This iteration focuses on WiFi billing operations: dashboard, customer records, bills, payment recording, and payment history. Attendance and payroll are outside this application's scope; their navigation, unused workspace code, and module QA document have been removed from this branch. The Apps Script backend and Google Sheets contract remain unchanged while the interface is being reshaped.
+Roadmap produk berada di [docs/NUSANTARA-WIFI-ROADMAP.md](docs/NUSANTARA-WIFI-ROADMAP.md). Branch `ui-uxv3` adalah jalur pengembangan UI/UX yang dibuat dari `main` pada commit `78c365d1f34c27cfd4013a82f706d46e9b8897bd`.
+
+Absensi dan payroll tidak menjadi bagian dari aplikasi ini. Frontend tetap menggunakan Google Apps Script sebagai API dan Google Sheets sebagai database; setiap perubahan UI harus mengikuti kontrak backend yang ada.
 
 ---
 
-**Nusantara WiFi V6 — Baseline Documentation**
+**Nusantara WiFi Group — Documentation**
 
 Baseline: `369fe2eac4be1b6538fa66145104593465810033`
