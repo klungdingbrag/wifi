@@ -23,18 +23,7 @@
     document.body.appendChild(el);
   }
 
-  function ensureButtonStyle(){
-    if(document.getElementById(ACTION_STYLE_ID))return;
-    const s=document.createElement('style');
-    s.id=ACTION_STYLE_ID;
-    s.textContent=`
-      button.is-action-loading{position:relative;pointer-events:none;cursor:wait}
-      button.is-action-loading .action-spinner{width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:7px;animation:nusantaraBtnSpin .65s linear infinite}
-      button.is-action-loading .action-label{opacity:.72}
-      @keyframes nusantaraBtnSpin{to{transform:rotate(360deg)}}
-    `;
-    document.head.appendChild(s);
-  }
+  function ensureButtonStyle(){return;}
 
   function showSync(message){
     ensureLoadingUI();
