@@ -22,12 +22,7 @@
     const s=document.createElement('script');s.id='paymentWorkspaceLoader';s.src='js/payment-workspace.js';s.async=false;document.body.appendChild(s);
   }
 
-  function installMobileSidebarStyle(){
-    if(document.getElementById('mobileSidebarRuntimeStyle'))return;
-    const style=document.createElement('style');style.id='mobileSidebarRuntimeStyle';
-    style.textContent='.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(38,54,74,.18);backdrop-filter:blur(1.5px);z-index:19;opacity:0;transition:opacity .18s ease;cursor:pointer}.sidebar-overlay.show{display:block;opacity:1}@media(max-width:800px){.sidebar-overlay.show{display:block}}';
-    document.head.appendChild(style);
-  }
+  function installMobileSidebarStyle(){return;}
 
   function installRoadmapPage(){
     if(document.getElementById('page-roadmap'))return;
