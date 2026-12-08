@@ -12,11 +12,6 @@
     const s=document.createElement('script');s.id='themeSystemLoader';s.src='js/theme-system.js';s.async=false;document.head.appendChild(s);
   }
 
-  function loadModulePolish(){
-    if(document.getElementById('modulePolishStyle'))return;
-    const l=document.createElement('link');l.id='modulePolishStyle';l.rel='stylesheet';l.href='css/module-polish.css';document.head.appendChild(l);
-  }
-
   function loadPaymentWorkspace(){
     if(document.getElementById('paymentWorkspaceLoader'))return;
     const s=document.createElement('script');s.id='paymentWorkspaceLoader';s.src='js/payment-workspace.js';s.async=false;document.body.appendChild(s);
@@ -48,7 +43,7 @@
 
   window.addEventListener('DOMContentLoaded',function(){
     
-    loadThemeSystem();loadModulePolish();installMobileSidebarStyle();installRoadmapPage();installRoadmapNav();loadPaymentWorkspace();bindNavigation();
+    loadThemeSystem();installMobileSidebarStyle();installRoadmapPage();installRoadmapNav();loadPaymentWorkspace();bindNavigation();
     const sidebar=document.getElementById('sidebar'),menu=document.getElementById('mobileMenu');
     if(sidebar&&!document.getElementById('sidebarOverlay')){const overlay=document.createElement('div');overlay.id='sidebarOverlay';overlay.className='sidebar-overlay';overlay.setAttribute('aria-hidden','true');document.body.appendChild(overlay);overlay.addEventListener('click',closeMobileSidebar);}
     menu?.addEventListener('click',function(){requestAnimationFrame(function(){syncSidebarOverlay();if(sidebar?.classList.contains('open'))scrollPageTop();});});sidebar?.addEventListener('transitionend',syncSidebarOverlay);
