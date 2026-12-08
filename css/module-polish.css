@@ -15,7 +15,7 @@
 #page-pelanggan .customer-actions{margin-top:2px}
 #page-pelanggan .customer-actions .btn{flex:1}
 #page-pembayaran .table-panel,#page-histori .panel{box-shadow:0 7px 24px rgba(49,68,91,.035)}
-#page-pembayaran .money{font-weight:800}
+#page-pembayaran .money{font-weight:var(--font-weight-extrabold)}
 #page-histori .audit-list{padding:5px 18px}
 #page-histori .audit-item{padding:14px 4px}
 #page-histori .audit-dot{background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
