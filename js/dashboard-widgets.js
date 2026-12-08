@@ -25,29 +25,12 @@
       a.id='dashboardAnalytics';
       a.className='dashboard-analytics';
       stats.parentNode.insertBefore(a,stats);
-      a.innerHTML='<section id="dashboardTrend" class="dashboard-trend"></section><section id="dashboardFocus" class="dashboard-focus"></section>';
+      
     }
+    a.innerHTML='<section id="dashboardTrend" class="dashboard-trend"></section>';
 
     const p=period();
     const activeIds=new Set((APP.pelanggan||[]).filter(c=>String(c.Status)==='Aktif').map(c=>String(c['ID Pelanggan'])));
-    const b=(APP.tagihan||[]).filter(x=>activeIds.has(String(x['ID Pelanggan']))&&periodKey(x.Period||x.Periode)===p);
-    const u=b.filter(x=>x.Status!=='Lunas');
-    const paid=b.filter(x=>x.Status==='Lunas');
-    const billed=b.reduce((s,x)=>s+num(x.Nominal),0);
-    const collected=paid.reduce((s,x)=>s+num(x.Nominal),0);
-    const rate=billed?Math.round(collected/billed*1000)/10:0;
-
-    $('dashboardFocus').innerHTML=`
-      <div class="dashboard-focus-kicker">BILLING PULSE</div>
-      <div class="dashboard-focus-title">Ringkasan ${esc(p)}</div>
-      <div class="dashboard-focus-grid">
-        <div class="dashboard-focus-item"><span class="dashboard-focus-label">Total tagihan</span><strong class="dashboard-focus-value">${b.length}</strong></div>
-        <div class="dashboard-focus-item warning"><span class="dashboard-focus-label">Belum bayar</span><strong class="dashboard-focus-value">${val(u.reduce((s,x)=>s+num(x.Nominal),0))}</strong></div>
-        <div class="dashboard-focus-item success"><span class="dashboard-focus-label">Sudah bayar</span><strong class="dashboard-focus-value">${val(collected)}</strong></div>
-        <div class="dashboard-focus-item"><span class="dashboard-focus-label">Collection rate</span><strong class="dashboard-focus-value">${rate.toLocaleString('id-ID')}%</strong></div>
-      </div>
-      <div class="dashboard-focus-foot">Nominal tertagih <strong>${val(collected)}</strong> dari total <strong>${val(billed)}</strong>.</div>`;
-
     const pay=(APP.pembayaran||[]).filter(x=>activeIds.has(String(x['ID Pelanggan']))&&periodKey(x.Period||x.Periode)===p&&!/batal/i.test(String(x.Status||'')));
     const map={};
     pay.forEach(x=>{
@@ -61,14 +44,13 @@
     const coords=pts.map((v,i)=>[10+(days===1?310:i*620/(days-1)),90-(v/max)*70]);
     const line=coords.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
     const area=line+' L '+coords[coords.length-1][0]+' 90 L '+coords[0][0]+' 90 Z';
-    const total=pts.reduce((x,y)=>x+y,0);
     const lastIndex=pts.reduce((last,v,i)=>v>0?i:last,-1);
     const dot=lastIndex>=0?coords[lastIndex]:coords[coords.length-1];
 
     $('dashboardTrend').innerHTML=`
       <div class="dashboard-analytics-head">
         <div><div class="dashboard-analytics-title">Tren pendapatan</div><div class="dashboard-analytics-subtitle">Pembayaran tercatat · ${esc(p)}</div></div>
-        <div class="dashboard-trend-total">${val(total)}<small>Total diterima</small></div>
+        
       </div>
       <div class="dashboard-chart">
         <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Tren pendapatan ${esc(p)}">
