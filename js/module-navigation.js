@@ -34,8 +34,9 @@
 
   function installRoadmapNav(){
     const nav=document.querySelector('.nav');if(!nav||nav.querySelector('[data-page="roadmap"]'))return;
-    const group=document.createElement('div');group.className='nav-group';group.innerHTML='<div class="nav-group-label">SISTEM</div><button class="nav-item" data-page="roadmap"><span>◇</span><b>Roadmap</b></button>';
-    const internal=Array.from(nav.querySelectorAll('.nav-group')).find(g=>g.querySelector('.nav-external'));if(internal)nav.insertBefore(group,internal);else nav.appendChild(group);
+    const system=Array.from(nav.querySelectorAll('.nav-group')).find(g=>g.querySelector('[data-page="histori"]'));
+    if(system){const button=document.createElement('button');button.className='nav-item';button.dataset.page='roadmap';button.innerHTML='<span>◇</span><b>Roadmap</b>';system.appendChild(button);return;}
+    const group=document.createElement('div');group.className='nav-group';group.innerHTML='<div class="nav-group-label">SISTEM</div><button class="nav-item" data-page="roadmap"><span>◇</span><b>Roadmap</b></button>';nav.appendChild(group);
   }
 
   function scrollPageTop(){window.scrollTo({top:0,left:0,behavior:'auto'});document.querySelector('.main')?.scrollTo({top:0,left:0,behavior:'auto'});}
