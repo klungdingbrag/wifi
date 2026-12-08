@@ -11,17 +11,7 @@
   const $id=id=>document.getElementById(id);
   const escSafe=v=>typeof esc==='function'?esc(String(v??'')):String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-  function styles(){
-    if($id(ID+'Style'))return;
-    const s=document.createElement('style');s.id=ID+'Style';s.textContent=`
-      .resilience-status{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 11px;border:1px solid var(--border,#dfe6ee);border-radius:10px;background:var(--surface-2,#f7f9fc);font-size:var(--font-size-caption);color:var(--muted,#59697d)}
-      .resilience-dot{width:7px;height:7px;border-radius:50%;background:var(--success,#2f7352);flex:0 0 auto}.resilience-status.warn .resilience-dot{background:var(--warning,#77551b)}.resilience-status.error .resilience-dot{background:var(--danger,#8b4852)}
-      .resilience-retry{margin-left:auto;border:0;background:transparent;color:var(--primary,#486b90);font-size:var(--font-size-caption);font-weight:var(--font-weight-extrabold);cursor:pointer}.resilience-retry:disabled{opacity:.5;cursor:wait}
-      .resilience-error{display:none;margin:0 0 12px;padding:11px 12px;border:1px solid var(--danger,#8b4852);border-radius:11px;background:var(--danger-soft,#faeff1);color:var(--danger,#8b4852);font-size:var(--font-size-caption);line-height:1.45}
-      .resilience-render-warn{display:none;margin:0 0 12px;padding:9px 11px;border:1px solid var(--warning,#77551b);border-radius:10px;background:var(--warning-soft,#faf4e8);color:var(--warning,#77551b);font-size:var(--font-size-caption)}
-      [data-theme="dark"] .resilience-status{box-shadow:0 6px 18px rgba(0,0,0,.1)}
-    `;document.head.appendChild(s)
-  }
+  function styles(){return;}
 
   function ensure(){
     if(!document.body||$id(ID))return;
