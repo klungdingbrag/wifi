@@ -58,7 +58,7 @@
       </aside>
       <main class="main">
         <header class="topbar">
-          <div class="topbar-left"><button class="mobile-menu" id="mobileMenu">☰</button>
+          <div class="topbar-left"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
           </div>
           <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan dark mode" title="Dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 15.7A8.5 8.5 0 0 1 8.3 3.5 8.5 8.5 0 1 0 20.5 15.7Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
           </div>
@@ -159,13 +159,13 @@
           </div>
           <div class="module-tip"><strong>Tip</strong><span>Gunakan pencarian untuk menemukan pelanggan, lalu pilih <b>Bayar</b> untuk mencatat transaksi.</span>
           </div>
-          <div class="toolbar"><input id="billSearch" class="input search-input" placeholder="Cari ID, pelanggan..."/>
+          <div class="toolbar"><input id="billSearch" class="input search-input" aria-label="Cari tagihan" placeholder="Cari ID, pelanggan..."/>
             <div id="billPeriodNavHost" class="bill-period-nav-host">
               <div class="bill-period-heading"><span>Periode tagihan</span><strong id="billPeriodCaption"></strong>
               </div>
               <div id="billPeriodNav" class="bill-period-nav">
               </div>
-            </div><select id="billPeriod" class="input compact-input bill-period-select" aria-label="Pilih periode tagihan"></select><select id="billStatus" class="input compact-input"><option value="">Semua status</option><option>Belum Bayar</option><option>Lunas</option></select>
+            </div><select id="billPeriod" class="input compact-input bill-period-select" aria-label="Pilih periode tagihan"></select><select id="billStatus" class="input compact-input" aria-label="Filter status tagihan"><option value="">Semua status</option><option>Belum Bayar</option><option>Lunas</option></select>
           </div>
           <div class="panel table-panel">
             <div class="table-scroll">
@@ -201,7 +201,7 @@
           </div>
           <div id="customerModuleSummary" class="module-summary">
           </div>
-          <div class="toolbar"><input id="customerSearch" class="input search-input" placeholder="Cari pelanggan, ID, WhatsApp..."/><select id="customerStatus" class="input compact-input"><option value="">Semua status</option><option>Aktif</option><option>Nonaktif</option></select>
+          <div class="toolbar"><input id="customerSearch" class="input search-input" aria-label="Cari pelanggan" placeholder="Cari pelanggan, ID, WhatsApp..."/><select id="customerStatus" class="input compact-input" aria-label="Filter status pelanggan"><option value="">Semua status</option><option>Aktif</option><option>Nonaktif</option></select>
           </div>
           <div id="customerGrid" class="customer-grid">
           </div>
@@ -267,7 +267,7 @@
           <div>
             <div class="panel-kicker">CUSTOMER FORM</div>
             <h3 id="customerModalTitle">Pelanggan Baru</h3>
-          </div><button class="modal-close" data-close="customerModal">×</button>
+          </div><button type="button" class="modal-close" aria-label="Tutup formulir pelanggan" data-close="customerModal">×</button>
         </div>
         <form id="customerForm"><input type="hidden" id="customerRowIndex">
           <div class="form-grid"><label class="field full"><span>Nama pelanggan *</span><input id="fNama" class="input" required></label><label class="field"><span>No. WhatsApp *</span><input id="fWhatsApp" class="input" placeholder="08xxxxxxxxxx" required></label><label class="field"><span>Paket Speed</span><input id="fPaket" class="input" placeholder="Contoh: 10 Mbps"></label><label class="field"><span>Tarif bulanan *</span><input id="fTarif" class="input" type="number" min="0" required></label><label class="field"><span>Tanggal pasang</span><input id="fTanggal" class="input" type="date"></label><label class="field"><span>Status</span><select id="fStatus" class="input"><option>Aktif</option><option>Nonaktif</option></select></label><label class="field full"><span>Alamat</span><textarea id="fAlamat" class="input textarea"></textarea></label><label class="field full"><span>Catatan</span><textarea id="fCatatan" class="input textarea"></textarea></label>
@@ -287,7 +287,7 @@
           <div>
             <div class="panel-kicker">CUSTOMER PROFILE</div>
             <h3 id="detailName">Detail Pelanggan</h3>
-          </div><button class="modal-close" data-close="detailModal">×</button>
+          </div><button type="button" class="modal-close" aria-label="Tutup detail pelanggan" data-close="detailModal">×</button>
         </div>
         <div id="detailContent">
         </div>
@@ -301,7 +301,7 @@
           <div>
             <div class="panel-kicker">PAYMENT</div>
             <h3>Catat Pembayaran</h3>
-          </div><button class="modal-close" data-close="paymentModal">×</button>
+          </div><button type="button" class="modal-close" aria-label="Tutup formulir pembayaran" data-close="paymentModal">×</button>
         </div>
         <form id="paymentForm"><input type="hidden" id="paymentRowIndex">
           <div id="paymentSummary" class="payment-summary">
@@ -319,7 +319,7 @@
           <div>
             <div class="panel-kicker">MONTHLY BILLING</div>
             <h3>Buat Tagihan</h3>
-          </div><button class="modal-close" data-close="generateModal">×</button>
+          </div><button type="button" class="modal-close" aria-label="Tutup formulir tagihan" data-close="generateModal">×</button>
         </div>
         <div class="generate-info">Sistem hanya membuat tagihan untuk pelanggan <strong>Aktif</strong> yang belum memiliki tagihan pada periode tersebut.</div><label class="field"><span>Periode</span><input id="generatePeriod" class="input" type="month"></label>
         <div class="modal-foot"><button class="btn btn-soft" data-close="generateModal">Batal</button><button class="btn btn-primary" id="confirmGenerate">Buat tagihan</button>
