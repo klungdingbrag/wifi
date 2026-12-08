@@ -339,3 +339,7 @@ tbody tr:hover{background:#fcfdff}
   .hero-actions .btn{flex:1}
   .detail-grid{grid-template-columns:1fr}
 }
+
+/* Keyboard focus remains visible across native and custom controls. */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--primary,#486b90);outline-offset:2px}
+.input:focus-visible{outline:3px solid var(--primary,#486b90);outline-offset:2px}
