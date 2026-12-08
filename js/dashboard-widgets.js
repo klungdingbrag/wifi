@@ -9,20 +9,7 @@
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   ];
 
-  function style(){
-    if(document.getElementById(SID))return;
-    const s=document.createElement('style');
-    s.id=SID;
-    s.textContent=`
-      .dashboard-stat-icon{width:29px;height:29px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;position:absolute;right:15px;top:15px;z-index:2}
-      .dashboard-stat-icon svg{width:15px;height:15px}
-      .dashboard-stat-icon.blue{background:var(--primary-soft);color:var(--primary)}
-      .dashboard-stat-icon.slate{background:var(--surface-soft);color:var(--muted)}
-      .dashboard-stat-icon.orange{background:var(--warning-soft);color:var(--warning)}
-      .dashboard-stat-icon.green{background:var(--success-soft);color:var(--success)}
-    `;
-    document.head.appendChild(s);
-  }
+  function style(){return;}
 
   function val(x){return typeof money==='function'?money(x):'Rp'+Number(x||0).toLocaleString('id-ID')}
   function period(){return $('billPeriod')?.value||periodNow()}
